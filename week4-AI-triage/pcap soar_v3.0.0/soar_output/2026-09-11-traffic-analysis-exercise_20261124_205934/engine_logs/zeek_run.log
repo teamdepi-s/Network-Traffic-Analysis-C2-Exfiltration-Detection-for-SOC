@@ -1,2 +1,0 @@
-$ /usr/local/bin/zeek -C -r /home/kali/Desktop/soar3/uploads/2026-09-11-traffic-analysis-exercise.pcap local
-(rc=0)
