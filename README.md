@@ -10,7 +10,8 @@ From packet-level fundamentals to detection engineering, ending with **PCAP SOAR
 2. [Repository Structure](#2-repository-structure)
 3. [Week 4: PCAP SOAR](#3-week-4-pcap-soar)
 4. [Weeks 1 to 3](#4-weeks-1-to-3)
-5. [Ethics and Author](#5-ethics-and-author)
+5. [Project Status](#5-project-status)
+6. [Ethics and Author](#6-ethics-and-author)
 
 ---
 
@@ -105,7 +106,16 @@ Full details are in `final-report/documentation.pdf`.
 
 Techniques covered (MITRE ATT&CK): T1595 Active Scanning, T1046 Service Discovery, T1071.001 / T1071.004 C2 over web and DNS, T1568.002 DGA, T1041 and T1048 Exfiltration, T1505.003 Web Shell.
 
-## 5. Ethics and Author
+## 5. Project Status
+
+| Week | Focus | Done |
+| - | - | :-: |
+| 1 | Network foundations and traffic capture | ✅ |
+| 2 | Protocol analysis and anomaly identification | ✅ |
+| 3 | Recon, C2 and exfiltration detection | ✅ |
+| 4 | AI-assisted triage and PCAP SOAR | ✅ |
+
+## 6. Ethics and Author
 
 - All attack activity ran in an isolated lab I own and control.
 - Captures are hashed (SHA-256) in `evidence-log.md`, credited to their sources and cleaned of personal data. No live malware is distributed.
