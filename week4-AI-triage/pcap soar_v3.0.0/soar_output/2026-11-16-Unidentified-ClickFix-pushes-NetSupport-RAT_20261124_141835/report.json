@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "PCAP": "2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap",
+    "SHA-256": "30ab1b26b358314ad7e37f084765dd14aabcea85ef65dc716c41cb635ad90498",
+    "Size": "28.63 MB",
+    "Analysed (UTC)": "2026-11-24 12:18:59",
+    "Engine version": "2.6.1",
+    "Zeek": "/usr/local/bin/zeek version 9.0.1",
+    "Suricata": "This is Suricata version 8.0.8 RELEASE",
+    "Custom rules": "pcap-anomaly.rules",
+    "VirusTotal": "enabled",
+    "AI model": "qwen2.5:3b",
+    "Duration": "24.6s",
+    "Threat feeds": "1991 indicators, 0 day(s) old",
+    "AI status": "complete"
+  },
+  "summary": {
+    "severity": {
+      "CRITICAL": 2,
+      "MEDIUM": 2,
+      "LOW": 1
+    },
+    "actions": {
+      "BLOCK": 2,
+      "INVESTIGATE": 1,
+      "MONITOR": 1,
+      "LOG": 1
+    }
+  },
+  "stats": {
+    "conn_total": 335,
+    "dns_queries": 209,
+    "http_requests": 348,
+    "ssl_sessions": 161,
+    "files": 334,
+    "suricata_alerts": 733,
+    "suppressed": 0,
+    "first_ts": "2026-11-16 21:57:41 UTC",
+    "last_ts": "2026-11-17 03:16:22 UTC",
+    "zeek_logs": [
+      "capture_loss.log",
+      "conn.log",
+      "dns.log",
+      "files.log",
+      "http.log",
+      "known_hosts.log",
+      "known_services.log",
+      "loaded_scripts.log",
+      "notice.log",
+      "ocsp.log",
+      "packet_filter.log",
+      "software.log",
+      "ssl.log",
+      "stats.log",
+      "weird.log",
+      "x509.log"
+    ],
+    "top_talkers": [
+      {
+        "host": "10.11.16.128",
+        "bytes": 27896375
+      },
+      {
+        "host": "167.82.48.223",
+        "bytes": 11083280
+      },
+      {
+        "host": "94.26.0.162",
+        "bytes": 6062219
+      },
+      {
+        "host": "104.21.35.159",
+        "bytes": 5878669
+      },
+      {
+        "host": "66.223.49.89",
+        "bytes": 816961
+      },
+      {
+        "host": "48.211.4.16",
+        "bytes": 565688
+      },
+      {
+        "host": "142.250.138.94",
+        "bytes": 526915
+      },
+      {
+        "host": "150.171.110.177",
+        "bytes": 393191
+      },
+      {
+        "host": "4.209.250.170",
+        "bytes": 364398
+      },
+      {
+        "host": "150.171.110.180",
+        "bytes": 241974
+      }
+    ],
+    "top_services": [
+      {
+        "service": "ssl",
+        "count": 161
+      },
+      {
+        "service": "dns",
+        "count": 135
+      },
+      {
+        "service": "http",
+        "count": 19
+      },
+      {
+        "service": "tcp/53",
+        "count": 16
+      },
+      {
+        "service": "tcp/443",
+        "count": 4
+      }
+    ],
+    "top_suricata_sigs": [
+      {
+        "sid": 2013926,
+        "msg": "ET INFO HTTP traffic on port 443 (POST)",
+        "severity": 2,
+        "count": 320
+      },
+      {
+        "sid": 2035892,
+        "msg": "ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
+        "severity": 3,
+        "count": 320
+      },
+      {
+        "sid": 9100136,
+        "msg": "ANOM WEB Request to raw IP host (no domain name)",
+        "severity": 3,
+        "count": 64
+      },
+      {
+        "sid": 9100005,
+        "msg": "ANOM SCAN TCP ACK scan/sweep",
+        "severity": 3,
+        "count": 19
+      },
+      {
+        "sid": 2035895,
+        "msg": "ET REMOTE_ACCESS NetSupport Remote Admin Response",
+        "severity": 3,
+        "count": 2
+      },
+      {
+        "sid": 9100105,
+        "msg": "ANOM DNS Query to high-risk TLD",
+        "severity": 3,
+        "count": 1
+      },
+      {
+        "sid": 2400017,
+        "msg": "ET DROP Spamhaus DROP Listed Traffic Inbound group 18",
+        "severity": 2,
+        "count": 1
+      },
+      {
+        "sid": 2033355,
+        "msg": "ET INFO Windows Powershell User-Agent Usage",
+        "severity": 3,
+        "count": 1
+      },
+      {
+        "sid": 2071744,
+        "msg": "ET INFO Observed WindowsPowerShell/5.1 User Agent Usage",
+        "severity": 3,
+        "count": 1
+      },
+      {
+        "sid": 2031071,
+        "msg": "ET INFO Microsoft Connection Test",
+        "severity": 3,
+        "count": 1
+      },
+      {
+        "sid": 9100100,
+        "msg": "ANOM DNS Very long query name (possible tunneling/exfil)",
+        "severity": 2,
+        "count": 1
+      },
+      {
+        "sid": 9100192,
+        "msg": "ANOM DOS HTTP request flood to single host",
+        "severity": 2,
+        "count": 1
+      },
+      {
+        "sid": 9100010,
+        "msg": "ANOM SCAN Possible traceroute (TTL=1 burst)",
+        "severity": 3,
+        "count": 1
+      }
+    ]
+  },
+  "policy": {
+    "min_score": 20,
+    "watch_score": 40,
+    "block_score": 70,
+    "vt_block": 3,
+    "enforce": false,
+    "ioc_rules": 3,
+    "ioc_valid": "yes"
+  },
+  "incidents": [
+    {
+      "entity": "93.152.209.36",
+      "type": "IP",
+      "scope": "external",
+      "score": 100,
+      "severity": "CRITICAL",
+      "action": "BLOCK",
+      "mitre": "N/A",
+      "detections": [
+        "THREAT_INTEL_MATCH",
+        "KNOWN_MALWARE_SIGNATURE",
+        "SURICATA_IDS_ALERT",
+        "RAW_IP_HTTP"
+      ],
+      "evidence": [
+        "320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+        "[SID 2013926] ET INFO HTTP traffic on port 443 (POST) x320 (TCP 10.11.16.128:61420 -> 93.152.209.36:443)",
+        "[SID 2035892] ET REMOTE_ACCESS NetSupport Remote Admin Checkin x320 (TCP 10.11.16.128:61420 -> 93.152.209.36:443)",
+        "Suspected malware / tool family: NetSupport (taken from the signature name, not independently verified)",
+        "[SID 2035895] ET REMOTE_ACCESS NetSupport Remote Admin Response x2 (TCP 93.152.209.36:443 -> 10.11.16.128:61420)",
+        "VirusTotal: 4/92 engines flag this entity as malicious"
+      ],
+      "files": [],
+      "ports": [
+        443,
+        61420
+      ],
+      "peers": [
+        "10.11.16.128"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 2013926,
+          "msg": "ET INFO HTTP traffic on port 443 (POST)",
+          "count": 320
+        },
+        {
+          "sid": 2035892,
+          "msg": "ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
+          "count": 320
+        },
+        {
+          "sid": 2035895,
+          "msg": "ET REMOTE_ACCESS NetSupport Remote Admin Response",
+          "count": 2
+        }
+      ],
+      "virustotal": {
+        "malicious": 4,
+        "suspicious": 1,
+        "harmless": 51,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/93.152.209.36"
+      },
+      "family": "NetSupport",
+      "ai": {
+        "narrative": "An internal host (10.11.16.128) contacted an external entity (93.152.209.36) using HTTP to establish a connection on port 443. The connection was flagged by threat intelligence and detected by IDS, suggesting malicious activity. The connection is suspected to be part of a malware campaign using the NetSupport tool.",
+        "benign": "The connection could be part of a legitimate remote support session, which would be harmless.",
+        "confidence": "high",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 93.152.209.36 exhibited Flagged by threat intelligence; Known malware / C2 / exploit signature; Suricata IDS alert (risk 100/100) involving 1 peer host(s). Kill-chain phase(s) observed: Payload Delivery, Command & Control, IDS-Flagged Activity, Confirmed Malicious (Threat Intel). Active window 2026-11-16 21:59:43 UTC to 2026-11-16 21:59:43 UTC. Key evidence: 320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+        "impact": "The signature name points to NetSupport; confirm the family from the host's files and processes. Threat-intelligence engines classify this indicator as malicious. A signature written for a specific malware, C2 or exploit family matched this traffic, so the host is very likely infected or being attacked. VirusTotal: 4 of 92 engines flag it as malicious.",
+        "next_steps": [
+          "Treat every host that talked to it as suspect and review their activity.",
+          "Block the indicator and record it as an IOC.",
+          "Isolate the host and preserve memory and disk.",
+          "Block the destination and hunt for it on other hosts.",
+          "Identify the dropped binary or persistence (scheduled task, run key, startup folder).",
+          "Read the alert signature to understand what it matches."
+        ],
+        "rule_out": [
+          "Shared hosting can carry a few false flags; check how many engines agree and how recent they are.",
+          "Dual-use remote-admin tools (NetSupport, AnyDesk) are legitimate when IT deployed them; confirm with the asset owner."
+        ]
+      },
+      "mitigation": [
+        "IP 93.152.209.36 DROP in/out (dry-run)"
+      ],
+      "first_seen": "2026-11-16 21:59:43 UTC",
+      "last_seen": "2026-11-16 21:59:43 UTC"
+    },
+    {
+      "entity": "94.26.0.162",
+      "type": "IP",
+      "scope": "external",
+      "score": 100,
+      "severity": "CRITICAL",
+      "action": "BLOCK",
+      "mitre": "T1071",
+      "detections": [
+        "FEED_MATCH",
+        "THREAT_INTEL_MATCH",
+        "SURICATA_IDS_ALERT",
+        "SCRIPTING_CLIENT",
+        "RAW_IP_HTTP"
+      ],
+      "evidence": [
+        "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+        "[SID 2400017] ET DROP Spamhaus DROP Listed Traffic Inbound group 18 x1 (TCP 94.26.0.162:80 -> 10.11.16.128:60421)",
+        "[SID 2033355] ET INFO Windows Powershell User-Agent Usage x1 (TCP 10.11.16.128:60421 -> 94.26.0.162:80)",
+        "[SID 2071744] ET INFO Observed WindowsPowerShell/5.1 User Agent Usage x1 (TCP 10.11.16.128:60421 -> 94.26.0.162:80)",
+        "[SID 9100005] ANOM SCAN TCP ACK scan/sweep x1 (TCP 94.26.0.162:80 -> 10.11.16.128:56838)",
+        "Listed by abuse.ch URLhaus (malware distribution host)",
+        "VirusTotal: 2/92 engines flag this entity as malicious"
+      ],
+      "files": [],
+      "ports": [
+        80,
+        56838,
+        60421
+      ],
+      "peers": [
+        "10.11.16.128"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 2400017,
+          "msg": "ET DROP Spamhaus DROP Listed Traffic Inbound group 18",
+          "count": 1
+        },
+        {
+          "sid": 2033355,
+          "msg": "ET INFO Windows Powershell User-Agent Usage",
+          "count": 1
+        },
+        {
+          "sid": 2071744,
+          "msg": "ET INFO Observed WindowsPowerShell/5.1 User Agent Usage",
+          "count": 1
+        },
+        {
+          "sid": 9100005,
+          "msg": "ANOM SCAN TCP ACK scan/sweep",
+          "count": 1
+        }
+      ],
+      "virustotal": {
+        "malicious": 2,
+        "suspicious": 2,
+        "harmless": 52,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/94.26.0.162"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "An internal host (10.11.16.128) contacted an external entity (94.26.0.162) using HTTP. This traffic was flagged by threat intelligence and detected by IDS, suggesting malicious intent. The connection is unusual as the external entity did not initiate the connection, which is suspicious. It also appears to be part of a scan or attack.",
+        "benign": "This could be a legitimate service or tool being used by the internal host, which is not confirmed in the data.",
+        "confidence": "high",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 94.26.0.162 exhibited Listed in a public threat feed; Flagged by threat intelligence; Suricata IDS alert (risk 100/100) involving 1 peer host(s). Kill-chain phase(s) observed: Payload Delivery, IDS-Flagged Activity, Confirmed Malicious (Threat Intel). Active window 2026-11-16 21:59:33 UTC to 2026-11-16 21:59:38 UTC. Key evidence: 1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+        "impact": "This address or domain is listed by a public abuse.ch feed as botnet command-and-control or malware hosting, and this network contacted it. Threat-intelligence engines classify this indicator as malicious. VirusTotal: 2 of 92 engines flag it as malicious.",
+        "next_steps": [
+          "Identify which process on the host made the connection.",
+          "Block the indicator and hunt for it across other hosts and logs.",
+          "Check whether the host received a file or instructions from it.",
+          "Treat every host that talked to it as suspect and review their activity.",
+          "Block the indicator and record it as an IOC.",
+          "Read the alert signature to understand what it matches."
+        ],
+        "rule_out": [
+          "Feeds can list compromised legitimate sites or recycled IPs; check the listing date and whether the contact predates it.",
+          "Shared hosting can carry a few false flags; check how many engines agree and how recent they are."
+        ]
+      },
+      "mitigation": [
+        "IP 94.26.0.162 DROP in/out (dry-run)"
+      ],
+      "first_seen": "2026-11-16 21:59:33 UTC",
+      "last_seen": "2026-11-16 21:59:38 UTC"
+    },
+    {
+      "entity": "10.11.16.128",
+      "type": "IP",
+      "scope": "internal",
+      "score": 64,
+      "severity": "MEDIUM",
+      "action": "INVESTIGATE",
+      "mitre": "T1071.004",
+      "detections": [
+        "SURICATA_IDS_ALERT",
+        "ZEEK_NOTICE"
+      ],
+      "evidence": [
+        "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+        "[SID 9100105] ANOM DNS Query to high-risk TLD x1 (UDP 10.11.16.128:49387 -> 10.11.16.2:53)",
+        "[SID 9100005] ANOM SCAN TCP ACK scan/sweep x6 (TCP 10.11.16.128:53278 -> 66.223.49.89:443)",
+        "[SID 9100136] ANOM WEB Request to raw IP host (no domain name) x64 (TCP 10.11.16.128:61420 -> 93.152.209.36:443)",
+        "[SID 9100100] ANOM DNS Very long query name (possible tunneling/exfil) x1 (UDP 10.11.16.128:51098 -> 10.11.16.2:53)",
+        "[SID 9100192] ANOM DOS HTTP request flood to single host x1 (TCP 10.11.16.128:56838 -> 94.26.0.162:80)",
+        "[SID 9100010] ANOM SCAN Possible traceroute (TTL=1 burst) x1 (IGMP 10.11.16.128:0 -> 224.0.0.22:0)",
+        "Multi-stage activity on this host: Payload Delivery -> Command & Control -> Confirmed Malicious (Threat Intel)"
+      ],
+      "files": [],
+      "ports": [
+        53,
+        80,
+        443
+      ],
+      "peers": [
+        "10.11.16.2",
+        "13.69.116.111",
+        "134.33.4.23",
+        "150.171.110.177",
+        "150.171.110.180",
+        "167.82.48.223",
+        "20.184.175.4",
+        "20.42.73.29",
+        "20.52.64.207",
+        "224.0.0.22",
+        "4.150.223.107",
+        "4.209.250.170",
+        "4.247.188.233",
+        "40.84.85.40",
+        "40.90.67.15",
+        "48.211.4.16",
+        "51.11.192.53",
+        "51.116.246.107",
+        "51.132.193.110",
+        "52.182.143.212",
+        "57.154.63.210",
+        "57.155.101.212",
+        "66.223.49.89",
+        "74.144.159.192",
+        "74.144.159.204",
+        "74.144.159.205",
+        "74.151.238.129",
+        "74.151.238.132",
+        "74.151.238.136",
+        "74.151.238.137",
+        "74.151.238.96",
+        "74.151.238.97",
+        "74.151.238.98",
+        "85.210.193.152",
+        "85.210.196.11",
+        "93.152.209.36",
+        "94.26.0.162"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 9100136,
+          "msg": "ANOM WEB Request to raw IP host (no domain name)",
+          "count": 64
+        },
+        {
+          "sid": 9100005,
+          "msg": "ANOM SCAN TCP ACK scan/sweep",
+          "count": 6
+        },
+        {
+          "sid": 9100105,
+          "msg": "ANOM DNS Query to high-risk TLD",
+          "count": 1
+        },
+        {
+          "sid": 9100100,
+          "msg": "ANOM DNS Very long query name (possible tunneling/exfil)",
+          "count": 1
+        },
+        {
+          "sid": 9100192,
+          "msg": "ANOM DOS HTTP request flood to single host",
+          "count": 1
+        },
+        {
+          "sid": 9100010,
+          "msg": "ANOM SCAN Possible traceroute (TTL=1 burst)",
+          "count": 1
+        }
+      ],
+      "virustotal": null,
+      "family": "",
+      "ai": {
+        "narrative": "On November 16, 2026, at 21:57 UTC, an internal host (10.11.16.128) initiated multiple suspicious activities, including a DNS query to a high-risk TLD, a TCP SYN scan, and a DOS attack. The host also attempted to connect to a raw IP address, which could be indicative of a security breach. These activities raise concerns about potential malicious intent, though the evidence is not conclusive.",
+        "benign": "The host might be part of a legitimate security testing or scanning operation.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "Internal host 10.11.16.128 exhibited Suricata IDS alert; Zeek notice (risk 64/100) involving 37 peer host(s). Kill-chain phase(s) observed: Anomalous Activity, IDS-Flagged Activity. Active window 2026-11-16 21:57:42 UTC to 2026-11-17 03:10:12 UTC. Key evidence: Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+        "impact": "Signature-based detection fired on this traffic. This is an internal host, so it should be treated as potentially compromised until shown otherwise.",
+        "next_steps": [
+          "Isolate the host from the network and preserve its memory and disk.",
+          "Read the alert signature to understand what it matches.",
+          "Look at the surrounding traffic for corroborating activity."
+        ],
+        "rule_out": [
+          "Generic and protocol-anomaly signatures fire on normal traffic; confirm with other evidence."
+        ]
+      },
+      "mitigation": [
+        "Internal host: isolate and investigate (not auto-blocked)"
+      ],
+      "first_seen": "2026-11-16 21:57:42 UTC",
+      "last_seen": "2026-11-17 03:10:12 UTC"
+    },
+    {
+      "entity": "184.29.91.124",
+      "type": "IP",
+      "scope": "external",
+      "score": 60,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1071",
+      "detections": [
+        "C2_BEACONING"
+      ],
+      "evidence": [
+        "[internal->external] 10.11.16.128 -> 184.29.91.124:80/tcp: 5 connections every ~4098.5s (stdev 120.22s, CV 0.03)"
+      ],
+      "files": [],
+      "ports": [
+        80
+      ],
+      "peers": [
+        "10.11.16.128"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 54,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/184.29.91.124"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "An internal host, 10.11.16.128, contacted an external entity, 184.29.91.124, sending 5 connections every ~4098.5 seconds. This behavior is suspicious and could be a C2 communication, warranting further investigation. The low number of peers and the absence of file transfers suggest a benign activity, but the periodic beaconing is concerning.",
+        "benign": "This could be a benign internal service communicating with a known external service for legitimate purposes.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 184.29.91.124 exhibited Periodic C2-style beaconing (risk 60/100) involving 1 peer host(s). Kill-chain phase(s) observed: Command & Control. Active window 2026-11-16 22:31:13 UTC to 2026-11-16 22:31:13 UTC. Key evidence: [internal->external] 10.11.16.128 -> 184.29.91.124:80/tcp: 5 connections every ~4098.5s (stdev 120.22s, CV 0.03)",
+        "impact": "Regular, machine-timed callbacks are how malware checks in for instructions; the host may be remotely controlled.",
+        "next_steps": [
+          "Identify the process on the host that owns these connections.",
+          "Block or sinkhole the destination at the perimeter.",
+          "Hunt for the same destination across other hosts."
+        ],
+        "rule_out": [
+          "Legitimate software also polls on a timer (updaters, telemetry, chat clients); check the destination's owner and the process."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-11-16 22:31:13 UTC",
+      "last_seen": "2026-11-16 22:31:13 UTC"
+    },
+    {
+      "entity": "23.219.87.38",
+      "type": "IP",
+      "scope": "external",
+      "score": 30,
+      "severity": "LOW",
+      "action": "LOG",
+      "mitre": "N/A",
+      "detections": [
+        "SURICATA_IDS_ALERT"
+      ],
+      "evidence": [
+        "[SID 2031071] ET INFO Microsoft Connection Test x1 (TCP 10.11.16.128:63334 -> 23.219.87.38:80)"
+      ],
+      "files": [],
+      "ports": [
+        80
+      ],
+      "peers": [
+        "10.11.16.128"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 2031071,
+          "msg": "ET INFO Microsoft Connection Test",
+          "count": 1
+        }
+      ],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 53,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/23.219.87.38"
+      },
+      "family": "",
+      "ai": null,
+      "brief": {
+        "what_happened": "External host 23.219.87.38 exhibited Suricata IDS alert (risk 30/100) involving 1 peer host(s). Kill-chain phase(s) observed: IDS-Flagged Activity. Active window 2026-11-16 22:01:12 UTC to 2026-11-16 22:01:12 UTC. Key evidence: [SID 2031071] ET INFO Microsoft Connection Test x1 (TCP 10.11.16.128:63334 -> 23.219.87.38:80)",
+        "impact": "Signature-based detection fired on this traffic.",
+        "next_steps": [
+          "Read the alert signature to understand what it matches.",
+          "Look at the surrounding traffic for corroborating activity."
+        ],
+        "rule_out": [
+          "Generic and protocol-anomaly signatures fire on normal traffic; confirm with other evidence."
+        ]
+      },
+      "mitigation": [],
+      "first_seen": "2026-11-16 22:01:12 UTC",
+      "last_seen": "2026-11-16 22:01:12 UTC"
+    }
+  ],
+  "kill_chains": {
+    "10.11.16.128": {
+      "events": [
+        {
+          "ts": 1794866262.13515,
+          "ts_str": "2026-11-16 21:57:42 UTC",
+          "phase": "Anomalous Activity",
+          "detection": "ZEEK_NOTICE",
+          "title": "Zeek notice",
+          "role": "actor",
+          "counterpart": "10.11.16.2, 13.69.116.111, 134.33.4.23",
+          "evidence": "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+          "score": 64,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794866262.13515,
+          "ts_str": "2026-11-16 21:57:42 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "actor",
+          "counterpart": "10.11.16.2, 13.69.116.111, 134.33.4.23",
+          "evidence": "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+          "score": 64,
+          "mitre": "T1071.004",
+          "files": []
+        },
+        {
+          "ts": 1794866373.708182,
+          "ts_str": "2026-11-16 21:59:33 UTC",
+          "phase": "Payload Delivery",
+          "detection": "RAW_IP_HTTP",
+          "title": "HTTP to a raw IP host (no domain)",
+          "role": "targeted_by",
+          "counterpart": "94.26.0.162",
+          "evidence": "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "T1071.001",
+          "files": []
+        },
+        {
+          "ts": 1794866373.708182,
+          "ts_str": "2026-11-16 21:59:33 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "targeted_by",
+          "counterpart": "94.26.0.162",
+          "evidence": "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794866373.708182,
+          "ts_str": "2026-11-16 21:59:33 UTC",
+          "phase": "Payload Delivery",
+          "detection": "SCRIPTING_CLIENT",
+          "title": "Scripted HTTP client",
+          "role": "targeted_by",
+          "counterpart": "94.26.0.162",
+          "evidence": "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "T1059.001",
+          "files": []
+        },
+        {
+          "ts": 1794866373.708182,
+          "ts_str": "2026-11-16 21:59:33 UTC",
+          "phase": "Confirmed Malicious (Threat Intel)",
+          "detection": "FEED_MATCH",
+          "title": "Listed in a public threat feed",
+          "role": "targeted_by",
+          "counterpart": "94.26.0.162",
+          "evidence": "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "T1071",
+          "files": []
+        },
+        {
+          "ts": 1794866373.708182,
+          "ts_str": "2026-11-16 21:59:33 UTC",
+          "phase": "Confirmed Malicious (Threat Intel)",
+          "detection": "THREAT_INTEL_MATCH",
+          "title": "Flagged by threat intelligence",
+          "role": "targeted_by",
+          "counterpart": "94.26.0.162",
+          "evidence": "1 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794866383.1751,
+          "ts_str": "2026-11-16 21:59:43 UTC",
+          "phase": "Payload Delivery",
+          "detection": "RAW_IP_HTTP",
+          "title": "HTTP to a raw IP host (no domain)",
+          "role": "targeted_by",
+          "counterpart": "93.152.209.36",
+          "evidence": "320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "T1071.001",
+          "files": []
+        },
+        {
+          "ts": 1794866383.1751,
+          "ts_str": "2026-11-16 21:59:43 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "targeted_by",
+          "counterpart": "93.152.209.36",
+          "evidence": "320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794866383.1751,
+          "ts_str": "2026-11-16 21:59:43 UTC",
+          "phase": "Command & Control",
+          "detection": "KNOWN_MALWARE_SIGNATURE",
+          "title": "Known malware / C2 / exploit signature",
+          "role": "targeted_by",
+          "counterpart": "93.152.209.36",
+          "evidence": "320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "T1071",
+          "files": []
+        },
+        {
+          "ts": 1794866383.1751,
+          "ts_str": "2026-11-16 21:59:43 UTC",
+          "phase": "Confirmed Malicious (Threat Intel)",
+          "detection": "THREAT_INTEL_MATCH",
+          "title": "Flagged by threat intelligence",
+          "role": "targeted_by",
+          "counterpart": "93.152.209.36",
+          "evidence": "320 HTTP request(s) from 10.11.16.128 addressed to a bare IP host",
+          "score": 100,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794866472.895537,
+          "ts_str": "2026-11-16 22:01:12 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "targeted_by",
+          "counterpart": "23.219.87.38",
+          "evidence": "[SID 2031071] ET INFO Microsoft Connection Test x1 (TCP 10.11.16.128:63334 -> 23.219.87.38:80)",
+          "score": 30,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1794868273.131718,
+          "ts_str": "2026-11-16 22:31:13 UTC",
+          "phase": "Command & Control",
+          "detection": "C2_BEACONING",
+          "title": "Periodic C2-style beaconing",
+          "role": "targeted_by",
+          "counterpart": "184.29.91.124",
+          "evidence": "[internal->external] 10.11.16.128 -> 184.29.91.124:80/tcp: 5 connections every ~4098.5s (stdev 120.22s, CV 0.03)",
+          "score": 60,
+          "mitre": "T1071",
+          "files": []
+        }
+      ],
+      "phase_chain": "Payload Delivery -> Command & Control -> Anomalous Activity -> IDS-Flagged Activity -> Confirmed Malicious (Threat Intel)",
+      "max_score": 100,
+      "event_count": 13,
+      "artifacts": [],
+      "story": "Between 2026-11-16 21:57:42 UTC and 2026-11-16 22:31:13 UTC, host 10.11.16.128 was involved in 13 correlated event(s) across 5 phase(s): Payload Delivery -> Command & Control -> Anomalous Activity -> IDS-Flagged Activity -> Confirmed Malicious (Threat Intel). At 2026-11-16 21:57:42 UTC (Anomalous Activity): The host was linked to zeek notice involving 10.11.16.2, 13.69.116.111, 134.33.4.23. At 2026-11-16 21:57:42 UTC (IDS-Flagged Activity): The host was linked to suricata ids alert involving 10.11.16.2, 13.69.116.111, 134.33.4.23. At 2026-11-16 21:59:33 UTC (Payload Delivery): 94.26.0.162 was linked to http to a raw ip host (no domain) involving 94.26.0.162. At 2026-11-16 21:59:33 UTC (IDS-Flagged Activity): 94.26.0.162 was linked to suricata ids alert involving 94.26.0.162. At 2026-11-16 21:59:33 UTC (Payload Delivery): 94.26.0.162 was linked to scripted http client involving 94.26.0.162. At 2026-11-16 21:59:33 UTC (Confirmed Malicious (Threat Intel)): 94.26.0.162 was linked to listed in a public threat feed involving 94.26.0.162. At 2026-11-16 21:59:33 UTC (Confirmed Malicious (Threat Intel)): 94.26.0.162 was linked to flagged by threat intelligence involving 94.26.0.162. At 2026-11-16 21:59:43 UTC (Payload Delivery): 93.152.209.36 was linked to http to a raw ip host (no domain) involving 93.152.209.36.",
+      "containment": [
+        "Isolate 10.11.16.128 from the network and preserve its memory and disk for forensics.",
+        "Block or sinkhole these external indicators: 13.69.116.111, 134.33.4.23, 184.29.91.124, 93.152.209.36, 94.26.0.162.",
+        "Review other internal hosts that talked to the same external indicators."
+      ],
+      "ai": {
+        "story": "On November 16, 2026, at 21:57:42 UTC, the host 10.11.16.128 initiated anomalous activity by attempting to establish a secure connection to an external IP address (10.11.16.2) with a certificate validation failure. This was followed by multiple Suricata IDS alerts and a flagged malicious activity by threat intelligence. The host then engaged in a series of HTTP requests to two different IP addresses (94.26.0.162 and 93.152.209.36) on November 16, 21:59:33 UTC and 21:59:43 UTC, respectively. These requests were flagged as malicious and were identified as a known malware command and control (C2) signature. The most likely initial cause is that the host was compromised by a malicious payload delivered through these IP addresses.",
+        "root_cause": "The host was compromised by a malicious payload delivered through these IP addresses.",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      }
+    }
+  }
+}

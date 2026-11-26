@@ -1,0 +1,2 @@
+$ /usr/local/bin/zeek -C -r /home/kali/Desktop/soar3/uploads/2026-11-16-Unidentified-ClickFix-pushes-NetSupport-RAT.pcap local
+(rc=0)

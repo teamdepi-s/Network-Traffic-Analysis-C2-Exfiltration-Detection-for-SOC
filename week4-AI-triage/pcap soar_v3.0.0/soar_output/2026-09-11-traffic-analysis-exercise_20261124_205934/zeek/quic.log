@@ -1,0 +1,16 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	quic
+#open	2026-11-24-20-59-37
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	client_initial_dcid	client_scid	server_scid	server_name	client_protocol	history
+#types	time	string	addr	port	addr	port	string	string	string	string	string	string	string
+1789157157.477012	CN5baW3wz42qLn2QI	10.9.11.135	60955	172.253.156.100	443	1	b3251444d9676d23	(empty)	f3251444d9676d23	www.google-analytics.com	h3	IISiiiishhIoHHOOoo
+1789157157.890688	CReP0K1iaIvPHA8i1c	10.9.11.135	49681	142.250.113.156	443	1	706fe0f9b8bee708	(empty)	f06fe0f9b8bee708	stats.g.doubleclick.net	h3	IISiiiishhoIHHOoOo
+1789157159.774648	Ck2zgp3iFjeBV8O7t8	10.9.11.135	49766	172.67.205.86	443	1	e106b9fe8944b1bb	(empty)	01ffed7351b7f4614dfb157327b212614d08d192	aatthews.cfd	h3	IISixiishxIHOOoooOOooOo
+1789157156.374869	C5E8zFehvYLuaRXqf	10.9.11.135	60315	172.67.205.86	443	1	472af9f896d2a9b5	(empty)	01ec69f15acfdce3bee957f161cc7ee3bec40899	aatthews.cfd	h3	IISixixiisxhhhIHHOOoooOoOoOoOo
+1789157196.614241	CU3PsA3r6xqcXRzZml	10.9.11.135	51909	172.67.205.86	443	1	34db53aff415aa06	(empty)	01cf55453007773d2fcc9b455007313d2f8505f3	aatthews.cfd	h3	IISixixiisxIhhhHHOOoooOOo
+1789158132.279813	CX6z212yT7YcnUaGOg	10.9.11.135	60031	23.219.89.133	443	1	1f5d6871bf7f9ff4	(empty)	27182f596e00d632	www.bing.com	h3	IISiiishhhhIHHHOOOooooOooOOo
+1789158137.226475	C6R9CwTZSRGW9lWIg	10.9.11.135	55846	23.219.89.133	443	1	be374e2f21885974	(empty)	423056b10800d632	www.bing.com	h3	IISiiishIHHOOOOooooOo
+#close	2026-11-24-20-59-38

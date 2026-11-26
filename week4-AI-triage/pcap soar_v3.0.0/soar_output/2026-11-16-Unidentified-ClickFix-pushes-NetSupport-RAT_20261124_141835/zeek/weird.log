@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	weird
+#open	2026-11-24-14-18-36
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+#types	time	string	addr	port	addr	port	string	string	bool	string	string
+1794872276.149737	CEHzjl2OXh5zvlqhQ8	10.11.16.128	61420	93.152.209.36	443	HTTP_excessive_pipelining	100	F	zeek	HTTP
+1794878291.278666	CEHzjl2OXh5zvlqhQ8	10.11.16.128	61420	93.152.209.36	443	HTTP_excessive_pipelining	100	F	zeek	HTTP
+1794884303.953375	CEHzjl2OXh5zvlqhQ8	10.11.16.128	61420	93.152.209.36	443	HTTP_excessive_pipelining	100	F	zeek	HTTP
+#close	2026-11-24-14-18-37

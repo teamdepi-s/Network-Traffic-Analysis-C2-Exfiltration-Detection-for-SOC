@@ -1,0 +1,55 @@
+09/11/2026-23:05:56.328762  [**] [1:2072003:1] ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd) [**] [Classification: Exploit Kit Activity Detected] [Priority: 1] {UDP} 10.9.11.135:52525 -> 10.9.11.2:53
+09/11/2026-23:05:56.328762  [**] [1:2065867:1] ET INFO Observed DNS Query to .cfd TLD [**] [Classification: Misc activity] [Priority: 3] {UDP} 10.9.11.135:52525 -> 10.9.11.2:53
+09/11/2026-23:05:56.329036  [**] [1:2072003:1] ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd) [**] [Classification: Exploit Kit Activity Detected] [Priority: 1] {UDP} 10.9.11.135:50359 -> 10.9.11.2:53
+09/11/2026-23:05:56.329036  [**] [1:2065867:1] ET INFO Observed DNS Query to .cfd TLD [**] [Classification: Misc activity] [Priority: 3] {UDP} 10.9.11.135:50359 -> 10.9.11.2:53
+09/11/2026-23:05:56.912660  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 104.196.13.170:443 -> 10.9.11.135:49473
+09/11/2026-23:05:56.997330  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:49473 -> 104.196.13.170:443
+09/11/2026-23:06:34.808536  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:50969 -> 104.21.91.138:443
+09/11/2026-23:06:34.920718  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 104.21.91.138:443 -> 10.9.11.135:50969
+09/11/2026-23:06:39.524618  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 172.67.180.55:443 -> 10.9.11.135:50972
+09/11/2026-23:06:39.529112  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:50972 -> 172.67.180.55:443
+09/11/2026-23:06:40.643684  [**] [1:2210054:1] SURICATA STREAM excessive retransmissions [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.9.11.135:50972 -> 172.67.180.55:443
+09/11/2026-23:06:40.992888  [**] [1:9100170:1] ANOM LATERAL MS-RPC endpoint mapper connection [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:50973 -> 10.9.11.2:135
+09/11/2026-23:06:47.751389  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 104.16.212.131:443 -> 10.9.11.135:50978
+09/11/2026-23:06:47.789162  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:50978 -> 104.16.212.131:443
+09/11/2026-23:06:48.858418  [**] [1:2210054:1] SURICATA STREAM excessive retransmissions [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.9.11.135:50978 -> 104.16.212.131:443
+09/11/2026-23:09:01.000996  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 104.16.7.34:443 -> 10.9.11.135:51019
+09/11/2026-23:08:07.040821  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:50991 -> 10.9.11.2:445
+09/11/2026-23:08:07.047260  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:50991 -> 10.9.11.2:445
+09/11/2026-23:09:55.670016  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:51025 -> 86.106.87.134:80
+09/11/2026-23:08:48.379804  [**] [1:9100100:1] ANOM DNS Very long query name (possible tunneling/exfil) [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.9.11.135:64561 -> 10.9.11.2:53
+09/11/2026-23:08:48.379804  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:64561 -> 10.9.11.2:53
+09/11/2026-23:11:41.524344  [**] [1:9100170:1] ANOM LATERAL MS-RPC endpoint mapper connection [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:51045 -> 10.9.11.2:135
+09/11/2026-23:15:33.908228  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51091 -> 10.9.11.2:445
+09/11/2026-23:15:33.914883  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51091 -> 10.9.11.2:445
+09/11/2026-23:12:33.947078  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51055 -> 10.9.11.2:445
+09/11/2026-23:14:45.186552  [**] [1:9100100:1] ANOM DNS Very long query name (possible tunneling/exfil) [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.9.11.135:54326 -> 10.9.11.2:53
+09/11/2026-23:14:45.186552  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:54326 -> 10.9.11.2:53
+09/11/2026-23:12:33.955942  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51055 -> 10.9.11.2:445
+09/11/2026-23:14:45.188297  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:54326 -> 10.9.11.2:53
+09/11/2026-23:17:16.477285  [**] [1:9100170:1] ANOM LATERAL MS-RPC endpoint mapper connection [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:51108 -> 10.9.11.2:135
+09/11/2026-23:19:22.054913  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51134 -> 10.9.11.2:445
+09/11/2026-23:19:22.060605  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51134 -> 10.9.11.2:445
+09/11/2026-23:17:16.344228  [**] [1:9100100:1] ANOM DNS Very long query name (possible tunneling/exfil) [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.9.11.135:54326 -> 10.9.11.2:53
+09/11/2026-23:17:16.344228  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:54326 -> 10.9.11.2:53
+09/11/2026-23:22:07.934781  [**] [1:9100001:1] ANOM SCAN Possible TCP SYN scan/flood [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.9.11.135:51150 -> 10.9.11.2:88
+09/11/2026-23:19:34.260169  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51139 -> 10.9.11.2:445
+09/11/2026-23:19:34.264734  [**] [1:9100086:1] ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 2] {TCP} 10.9.11.135:51139 -> 10.9.11.2:445
+09/11/2026-23:23:00.532593  [**] [1:9100100:1] ANOM DNS Very long query name (possible tunneling/exfil) [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 10.9.11.135:62679 -> 10.9.11.2:53
+09/11/2026-23:23:00.532593  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:62679 -> 10.9.11.2:53
+09/11/2026-23:23:08.741454  [**] [1:9100170:1] ANOM LATERAL MS-RPC endpoint mapper connection [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:59910 -> 10.9.11.2:135
+09/11/2026-23:26:12.277172  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.80.122:80 -> 10.9.11.135:54061
+09/11/2026-23:26:00.951290  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.67.220.220:80 -> 10.9.11.135:54060
+09/11/2026-23:23:40.618731  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.80.122:80 -> 10.9.11.135:54043
+09/11/2026-23:23:24.557291  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.67.220.220:80 -> 10.9.11.135:54041
+09/11/2026-23:25:54.935178  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.67.220.220:80 -> 10.9.11.135:54059
+09/11/2026-23:26:18.092000  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.80.122:80 -> 10.9.11.135:54062
+09/11/2026-23:19:17.269359  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:52668 -> 10.9.11.2:53
+09/11/2026-23:23:08.599162  [**] [1:9100108:1] ANOM DNS Excessive subdomain depth [**] [Classification: Potentially Bad Traffic] [Priority: 3] {UDP} 10.9.11.135:53010 -> 10.9.11.2:53
+09/11/2026-23:23:46.617776  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.80.122:80 -> 10.9.11.135:54044
+09/11/2026-23:09:56.609854  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 86.106.87.134:80 -> 10.9.11.135:51025
+09/11/2026-23:23:30.434915  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.67.220.220:80 -> 10.9.11.135:54042
+09/11/2026-23:25:06.359794  [**] [1:9100005:1] ANOM SCAN TCP ACK scan/sweep [**] [Classification: Attempted Information Leak] [Priority: 3] {TCP} 10.9.11.135:54054 -> 62.3.53.87:80
+09/11/2026-23:24:47.391393  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.24.220:80 -> 10.9.11.135:54051
+09/11/2026-23:09:57.028113  [**] [1:9100192:1] ANOM DOS HTTP request flood to single host [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.11.135:51025 -> 86.106.87.134:80
+09/11/2026-23:24:53.417925  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 104.21.24.220:80 -> 10.9.11.135:54052

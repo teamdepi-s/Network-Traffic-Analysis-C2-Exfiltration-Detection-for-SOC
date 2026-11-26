@@ -1,0 +1,17 @@
+[server]
+address = "127.0.0.1"
+headless = true
+# PCAPs can be large; raise Streamlit's default 200MB upload ceiling.
+maxUploadSize = 2048
+maxMessageSize = 2048
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#4f46e5"
+backgroundColor = "#f6f7fb"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+font = "sans serif"

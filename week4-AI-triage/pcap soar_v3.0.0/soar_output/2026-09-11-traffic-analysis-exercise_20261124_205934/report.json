@@ -1,0 +1,919 @@
+{
+  "meta": {
+    "PCAP": "2026-09-11-traffic-analysis-exercise.pcap",
+    "SHA-256": "21bb800849459709a7ceb5513573b2b20f090ffccd00eb89b9886feedd47a2df",
+    "Size": "56.73 MB",
+    "Analysed (UTC)": "2026-11-24 19:00:07",
+    "Engine version": "2.6.1",
+    "Zeek": "/usr/local/bin/zeek version 9.0.1",
+    "Suricata": "This is Suricata version 8.0.8 RELEASE",
+    "Custom rules": "pcap-anomaly.rules",
+    "VirusTotal": "enabled",
+    "AI model": "qwen2.5:3b",
+    "Duration": "32.2s",
+    "Threat feeds": "1991 indicators, 0 day(s) old",
+    "AI status": "complete"
+  },
+  "summary": {
+    "severity": {
+      "CRITICAL": 2,
+      "HIGH": 1,
+      "MEDIUM": 5
+    },
+    "actions": {
+      "BLOCK": 1,
+      "INVESTIGATE": 1,
+      "MONITOR": 6
+    }
+  },
+  "stats": {
+    "conn_total": 368,
+    "dns_queries": 135,
+    "http_requests": 102,
+    "ssl_sessions": 97,
+    "files": 69,
+    "suricata_alerts": 55,
+    "suppressed": 0,
+    "first_ts": "2026-09-11 20:05:55 UTC",
+    "last_ts": "2026-09-11 20:27:04 UTC",
+    "zeek_logs": [
+      "capture_loss.log",
+      "conn.log",
+      "dce_rpc.log",
+      "dns.log",
+      "files.log",
+      "http.log",
+      "kerberos.log",
+      "known_hosts.log",
+      "known_services.log",
+      "ldap.log",
+      "ldap_search.log",
+      "loaded_scripts.log",
+      "notice.log",
+      "ocsp.log",
+      "packet_filter.log",
+      "quic.log",
+      "smb_files.log",
+      "smb_mapping.log",
+      "software.log",
+      "ssl.log",
+      "stats.log",
+      "weird.log",
+      "x509.log"
+    ],
+    "top_talkers": [
+      {
+        "host": "10.9.11.135",
+        "bytes": 54079652
+      },
+      {
+        "host": "104.16.212.131",
+        "bytes": 35741499
+      },
+      {
+        "host": "172.67.180.55",
+        "bytes": 7134420
+      },
+      {
+        "host": "86.106.87.134",
+        "bytes": 4624905
+      },
+      {
+        "host": "104.196.13.170",
+        "bytes": 2106238
+      },
+      {
+        "host": "104.21.91.138",
+        "bytes": 1781059
+      },
+      {
+        "host": "104.16.7.34",
+        "bytes": 872934
+      },
+      {
+        "host": "10.9.11.2",
+        "bytes": 354453
+      },
+      {
+        "host": "172.253.135.97",
+        "bytes": 188849
+      },
+      {
+        "host": "23.219.89.133",
+        "bytes": 136365
+      }
+    ],
+    "top_services": [
+      {
+        "service": "http",
+        "count": 100
+      },
+      {
+        "service": "dns",
+        "count": 92
+      },
+      {
+        "service": "ssl",
+        "count": 90
+      },
+      {
+        "service": "dce_rpc",
+        "count": 14
+      },
+      {
+        "service": "udp/138",
+        "count": 13
+      },
+      {
+        "service": "krb,gssapi,ldap_tcp",
+        "count": 11
+      },
+      {
+        "service": "krb_tcp",
+        "count": 11
+      },
+      {
+        "service": "ldap_tcp,krb,gssapi",
+        "count": 9
+      },
+      {
+        "service": "ldap_udp",
+        "count": 8
+      },
+      {
+        "service": "quic,ssl",
+        "count": 7
+      }
+    ],
+    "top_suricata_sigs": [
+      {
+        "sid": 9100005,
+        "msg": "ANOM SCAN TCP ACK scan/sweep",
+        "severity": 3,
+        "count": 12
+      },
+      {
+        "sid": 9100086,
+        "msg": "ANOM SERVICE SMBv1 negotiation (legacy / EternalBlue-era)",
+        "severity": 2,
+        "count": 10
+      },
+      {
+        "sid": 2221036,
+        "msg": "SURICATA HTTP Response excessive header repetition",
+        "severity": 3,
+        "count": 10
+      },
+      {
+        "sid": 9100108,
+        "msg": "ANOM DNS Excessive subdomain depth",
+        "severity": 3,
+        "count": 7
+      },
+      {
+        "sid": 9100170,
+        "msg": "ANOM LATERAL MS-RPC endpoint mapper connection",
+        "severity": 3,
+        "count": 4
+      },
+      {
+        "sid": 9100100,
+        "msg": "ANOM DNS Very long query name (possible tunneling/exfil)",
+        "severity": 2,
+        "count": 4
+      },
+      {
+        "sid": 2072003,
+        "msg": "ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd)",
+        "severity": 1,
+        "count": 2
+      },
+      {
+        "sid": 2065867,
+        "msg": "ET INFO Observed DNS Query to .cfd TLD",
+        "severity": 3,
+        "count": 2
+      },
+      {
+        "sid": 2210054,
+        "msg": "SURICATA STREAM excessive retransmissions",
+        "severity": 3,
+        "count": 2
+      },
+      {
+        "sid": 9100001,
+        "msg": "ANOM SCAN Possible TCP SYN scan/flood",
+        "severity": 2,
+        "count": 1
+      },
+      {
+        "sid": 9100192,
+        "msg": "ANOM DOS HTTP request flood to single host",
+        "severity": 2,
+        "count": 1
+      }
+    ]
+  },
+  "policy": {
+    "min_score": 20,
+    "watch_score": 40,
+    "block_score": 70,
+    "vt_block": 3,
+    "enforce": false,
+    "ioc_rules": 15,
+    "ioc_valid": "yes"
+  },
+  "incidents": [
+    {
+      "entity": "logincrypt8338.com",
+      "type": "DOMAIN",
+      "scope": "external",
+      "score": 100,
+      "severity": "CRITICAL",
+      "action": "BLOCK",
+      "mitre": "N/A",
+      "detections": [
+        "THREAT_INTEL_MATCH",
+        "DGA_HIGH_ENTROPY"
+      ],
+      "evidence": [
+        "Random-looking domain 'logincrypt8338.com' (entropy 3.52, 3 queries, 1 client(s))",
+        "VirusTotal: 19/92 engines flag this entity as malicious"
+      ],
+      "files": [],
+      "ports": [],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 19,
+        "suspicious": 2,
+        "harmless": 41,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/domain/logincrypt8338.com"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "An internal host contacted the malicious domain 'logincrypt8338.com', which was flagged by threat intelligence as a high-entropy, malicious domain. This domain was flagged by 19 out of 92 antivirus engines on VirusTotal, indicating a high likelihood of being malicious. The domain's random-looking nature and the high number of antivirus engines flagging it as malicious suggest it could be part of a malicious campaign.",
+        "benign": "The domain could be a legitimate service that was mistakenly flagged as malicious by antivirus engines.",
+        "confidence": "high",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "Domain logincrypt8338.com exhibited Flagged by threat intelligence; Algorithmically generated (high entropy) domain (risk 100/100) involving 1 peer host(s). Kill-chain phase(s) observed: C2 Infrastructure Resolution, Confirmed Malicious (Threat Intel). Active window 2026-09-11 20:06:36 UTC to 2026-09-11 20:06:36 UTC. Key evidence: Random-looking domain 'logincrypt8338.com' (entropy 3.52, 3 queries, 1 client(s))",
+        "impact": "Threat-intelligence engines classify this indicator as malicious. Random-looking domain names are typical of malware that generates many candidate domains to find its server. VirusTotal: 19 of 92 engines flag it as malicious.",
+        "next_steps": [
+          "Treat every host that talked to it as suspect and review their activity.",
+          "Block the indicator and record it as an IOC.",
+          "Find which host made these lookups and which process asked.",
+          "Block the domains at DNS and watch for any that resolve."
+        ],
+        "rule_out": [
+          "Shared hosting can carry a few false flags; check how many engines agree and how recent they are.",
+          "Some CDNs, anti-virus and tracking services use random-looking names."
+        ]
+      },
+      "mitigation": [
+        "DNS queries for logincrypt8338.com DROP on port 53 (dry-run; plain DNS only)"
+      ],
+      "first_seen": "2026-09-11 20:06:36 UTC",
+      "last_seen": "2026-09-11 20:06:36 UTC"
+    },
+    {
+      "entity": "10.9.11.135",
+      "type": "IP",
+      "scope": "internal",
+      "score": 88,
+      "severity": "CRITICAL",
+      "action": "INVESTIGATE",
+      "mitre": "T1071.004",
+      "detections": [
+        "SURICATA_IDS_ALERT",
+        "ZEEK_NOTICE",
+        "PROTOCOL_ANOMALY"
+      ],
+      "evidence": [
+        "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+        "[SID 2072003] ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd) x2 (UDP 10.9.11.135:52525 -> 10.9.11.2:53)",
+        "[SID 2065867] ET INFO Observed DNS Query to .cfd TLD x2 (UDP 10.9.11.135:52525 -> 10.9.11.2:53)",
+        "[SID 9100005] ANOM SCAN TCP ACK scan/sweep x6 (TCP 10.9.11.135:49473 -> 104.196.13.170:443)",
+        "[SID 9100170] ANOM LATERAL MS-RPC endpoint mapper connection x4 (TCP 10.9.11.135:50973 -> 10.9.11.2:135)",
+        "[SID 9100100] ANOM DNS Very long query name (possible tunneling/exfil) x4 (UDP 10.9.11.135:64561 -> 10.9.11.2:53)",
+        "[SID 9100108] ANOM DNS Excessive subdomain depth x7 (UDP 10.9.11.135:64561 -> 10.9.11.2:53)",
+        "[SID 9100001] ANOM SCAN Possible TCP SYN scan/flood x1 (TCP 10.9.11.135:51150 -> 10.9.11.2:88)",
+        "[SID 9100192] ANOM DOS HTTP request flood to single host x1 (TCP 10.9.11.135:51025 -> 86.106.87.134:80)",
+        "10 Suricata decoder/app-layer anomalies (top: RESPONSE_HEADER_REPETITION x10)"
+      ],
+      "files": [],
+      "ports": [
+        53,
+        80,
+        88,
+        135,
+        443
+      ],
+      "peers": [
+        "10.9.11.2",
+        "104.16.212.131",
+        "104.196.13.170",
+        "104.208.16.94",
+        "104.21.91.138",
+        "172.67.180.55",
+        "20.42.179.192",
+        "62.3.53.87",
+        "86.106.87.134"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 9100108,
+          "msg": "ANOM DNS Excessive subdomain depth",
+          "count": 7
+        },
+        {
+          "sid": 9100005,
+          "msg": "ANOM SCAN TCP ACK scan/sweep",
+          "count": 6
+        },
+        {
+          "sid": 9100170,
+          "msg": "ANOM LATERAL MS-RPC endpoint mapper connection",
+          "count": 4
+        },
+        {
+          "sid": 9100100,
+          "msg": "ANOM DNS Very long query name (possible tunneling/exfil)",
+          "count": 4
+        },
+        {
+          "sid": 2072003,
+          "msg": "ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd)",
+          "count": 2
+        },
+        {
+          "sid": 2065867,
+          "msg": "ET INFO Observed DNS Query to .cfd TLD",
+          "count": 2
+        },
+        {
+          "sid": 9100001,
+          "msg": "ANOM SCAN Possible TCP SYN scan/flood",
+          "count": 1
+        },
+        {
+          "sid": 9100192,
+          "msg": "ANOM DOS HTTP request flood to single host",
+          "count": 1
+        }
+      ],
+      "virustotal": null,
+      "family": "",
+      "ai": {
+        "narrative": "On September 11, 2026, at 20:05 UTC, an internal host (10.9.11.135) attempted to establish a DNS query to a domain ending in .cfd, which is flagged as suspicious. The host also engaged in multiple anomalous activities, including lateral movement via MS-RPC and a DNS query with a very long name, which could indicate an attempt to exfiltrate data. The host also received an SSL certificate validation failure, suggesting a potential attempt to bypass security measures. This behavior is concerning as it could indicate a malicious attempt to exploit vulnerabilities or exfiltrate sensitive information.",
+        "benign": "The host might have been part of a legitimate network scanning activity or attempting to resolve a legitimate domain.",
+        "confidence": "high",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "Internal host 10.9.11.135 exhibited Suricata IDS alert; Zeek notice; Protocol / packet anomalies (risk 88/100) involving 9 peer host(s). Kill-chain phase(s) observed: Anomalous Activity, IDS-Flagged Activity. Active window 2026-09-11 20:05:56 UTC to 2026-09-11 20:22:07 UTC. Key evidence: Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+        "impact": "Signature-based detection fired on this traffic. This is an internal host, so it should be treated as potentially compromised until shown otherwise.",
+        "next_steps": [
+          "Isolate the host from the network and preserve its memory and disk.",
+          "Read the alert signature to understand what it matches.",
+          "Look at the surrounding traffic for corroborating activity."
+        ],
+        "rule_out": [
+          "Generic and protocol-anomaly signatures fire on normal traffic; confirm with other evidence."
+        ]
+      },
+      "mitigation": [
+        "Internal host: isolate and investigate (not auto-blocked)"
+      ],
+      "first_seen": "2026-09-11 20:05:56 UTC",
+      "last_seen": "2026-09-11 20:22:07 UTC"
+    },
+    {
+      "entity": "86.106.87.134",
+      "type": "IP",
+      "scope": "external",
+      "score": 69,
+      "severity": "HIGH",
+      "action": "MONITOR",
+      "mitre": "T1041",
+      "detections": [
+        "DATA_EXFILTRATION",
+        "SURICATA_IDS_ALERT"
+      ],
+      "evidence": [
+        "[internal->external] 4.40 MB sent by 10.9.11.135 to 86.106.87.134:80/tcp (received only 6.08 KB)",
+        "[SID 9100005] ANOM SCAN TCP ACK scan/sweep x1 (TCP 86.106.87.134:80 -> 10.9.11.135:51025)"
+      ],
+      "files": [],
+      "ports": [
+        80,
+        51025
+      ],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [
+        {
+          "sid": 9100005,
+          "msg": "ANOM SCAN TCP ACK scan/sweep",
+          "count": 1
+        }
+      ],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 54,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/86.106.87.134"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "On September 11, 2026, at 20:09 UTC, an internal host (10.9.11.135) initiated a data transfer to an external entity (86.106.87.134) via port 80. This transfer sent 4.40 MB of data, while only receiving 6.08 KB. This data transfer was flagged by the IDS (Intrusion Detection System) as suspicious, indicating a potential exfiltration attempt. The most likely harmless explanation to check is a legitimate web browsing session or a service that inadvertently exposed its port to the external network.",
+        "benign": "A legitimate web browsing session or a service that inadvertently exposed its port to the external network.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 86.106.87.134 exhibited High-volume outbound data transfer; Suricata IDS alert (risk 69/100) involving 1 peer host(s). Kill-chain phase(s) observed: Exfiltration, IDS-Flagged Activity. Active window 2026-09-11 20:09:56 UTC to 2026-09-11 20:09:56 UTC. Key evidence: [internal->external] 4.40 MB sent by 10.9.11.135 to 86.106.87.134:80/tcp (received only 6.08 KB)",
+        "impact": "Far more data left the network than came back, which fits data theft or staging for theft. Signature-based detection fired on this traffic.",
+        "next_steps": [
+          "Identify what was sent (files, database, mailbox) and its sensitivity.",
+          "Block the destination and preserve this capture as evidence.",
+          "Check the host for staging archives or unusual tools.",
+          "Read the alert signature to understand what it matches.",
+          "Look at the surrounding traffic for corroborating activity."
+        ],
+        "rule_out": [
+          "Cloud backups, large uploads to a known service and software updates also produce one-sided volume.",
+          "Generic and protocol-anomaly signatures fire on normal traffic; confirm with other evidence."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:09:56 UTC",
+      "last_seen": "2026-09-11 20:09:56 UTC"
+    },
+    {
+      "entity": "104.21.43.143",
+      "type": "IP",
+      "scope": "external",
+      "score": 60,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1071",
+      "detections": [
+        "C2_BEACONING"
+      ],
+      "evidence": [
+        "[internal->external] 10.9.11.135 -> 104.21.43.143:443/tcp: 7 connections every ~48.0s (stdev 0.03s, CV 0.00)",
+        "Shared hosting/CDN address (many unrelated sites behind one IP): not auto-blocked."
+      ],
+      "files": [],
+      "ports": [
+        443
+      ],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 56,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/104.21.43.143"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "On September 11, 2026, at 20:12 UTC, an internal host (10.9.11.135) initiated 7 connections to an external entity (104.21.43.143) over port 443. This behavior, which appears to be periodic and resembles Command & Control (C2) communication, is flagged as medium risk due to its detection in 60 out of 92 antivirus engines. The IP address is a shared hosting/CDN address, which is not typically blocked, suggesting it might be part of a legitimate service. The internal host's activity could be a result of a compromised system or a benign service, but further investigation is needed to confirm.",
+        "benign": "The internal host might be part of a legitimate service or a compromised system that is using the shared hosting/CDN IP for communication.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 104.21.43.143 exhibited Periodic C2-style beaconing (risk 60/100) involving 1 peer host(s). Kill-chain phase(s) observed: Command & Control. Active window 2026-09-11 20:12:12 UTC to 2026-09-11 20:12:12 UTC. Key evidence: [internal->external] 10.9.11.135 -> 104.21.43.143:443/tcp: 7 connections every ~48.0s (stdev 0.03s, CV 0.00)",
+        "impact": "Regular, machine-timed callbacks are how malware checks in for instructions; the host may be remotely controlled.",
+        "next_steps": [
+          "Identify the process on the host that owns these connections.",
+          "Block or sinkhole the destination at the perimeter.",
+          "Hunt for the same destination across other hosts.",
+          "This address is shared hosting or a CDN: prefer blocking by domain or URL, not by IP."
+        ],
+        "rule_out": [
+          "Legitimate software also polls on a timer (updaters, telemetry, chat clients); check the destination's owner and the process."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:12:12 UTC",
+      "last_seen": "2026-09-11 20:12:12 UTC"
+    },
+    {
+      "entity": "172.67.214.168",
+      "type": "IP",
+      "scope": "external",
+      "score": 60,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1071",
+      "detections": [
+        "C2_BEACONING"
+      ],
+      "evidence": [
+        "[internal->external] 10.9.11.135 -> 172.67.214.168:443/tcp: 13 connections every ~50.7s (stdev 9.02s, CV 0.18)",
+        "Shared hosting/CDN address (many unrelated sites behind one IP): not auto-blocked."
+      ],
+      "files": [],
+      "ports": [
+        443
+      ],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 55,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/ip-address/172.67.214.168"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "An internal host, 10.9.11.135, periodically contacted an external entity, 172.67.214.168, sending 13 connections every 50.7 seconds with a standard deviation of 9.02 seconds. The external IP is a shared hosting/CDN address, not automatically blocked, and has no known malicious activity. This behavior is of medium risk and could be due to a legitimate service or a benign application.",
+        "benign": "The external IP might be part of a legitimate service or hosting infrastructure, which could explain the observed behavior.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "External host 172.67.214.168 exhibited Periodic C2-style beaconing (risk 60/100) involving 1 peer host(s). Kill-chain phase(s) observed: Command & Control. Active window 2026-09-11 20:06:36 UTC to 2026-09-11 20:06:36 UTC. Key evidence: [internal->external] 10.9.11.135 -> 172.67.214.168:443/tcp: 13 connections every ~50.7s (stdev 9.02s, CV 0.18)",
+        "impact": "Regular, machine-timed callbacks are how malware checks in for instructions; the host may be remotely controlled.",
+        "next_steps": [
+          "Identify the process on the host that owns these connections.",
+          "Block or sinkhole the destination at the perimeter.",
+          "Hunt for the same destination across other hosts.",
+          "This address is shared hosting or a CDN: prefer blocking by domain or URL, not by IP."
+        ],
+        "rule_out": [
+          "Legitimate software also polls on a timer (updaters, telemetry, chat clients); check the destination's owner and the process."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:06:36 UTC",
+      "last_seen": "2026-09-11 20:06:36 UTC"
+    },
+    {
+      "entity": "globalcert8618.net",
+      "type": "DOMAIN",
+      "scope": "external",
+      "score": 59,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1568.002",
+      "detections": [
+        "DGA_HIGH_ENTROPY",
+        "NXDOMAIN_ANOMALY"
+      ],
+      "evidence": [
+        "Random-looking domain 'globalcert8618.net' (entropy 3.52, 16 queries, 1 client(s))",
+        "16 NXDOMAIN responses for globalcert8618.net"
+      ],
+      "files": [],
+      "ports": [],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 53,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/domain/globalcert8618.net"
+      },
+      "family": "",
+      "ai": {
+        "narrative": "An internal host attempted to contact the domain 'globalcert8618.net', which returned 16 NXDOMAIN responses. The domain has high entropy and was algorithmically generated, indicating potential malicious intent. This activity is of medium risk and should be investigated further to rule out any potential security threats.",
+        "benign": "The domain could be a legitimate service or a test domain, which is a common practice for internal testing and development.",
+        "confidence": "medium",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      },
+      "brief": {
+        "what_happened": "Domain globalcert8618.net exhibited Algorithmically generated (high entropy) domain; Abnormal NXDOMAIN volume (risk 59/100) involving 1 peer host(s). Kill-chain phase(s) observed: C2 Infrastructure Resolution. Active window 2026-09-11 20:07:08 UTC to 2026-09-11 20:07:08 UTC. Key evidence: Random-looking domain 'globalcert8618.net' (entropy 3.52, 16 queries, 1 client(s))",
+        "impact": "Random-looking domain names are typical of malware that generates many candidate domains to find its server. Many lookups for names that do not exist can mean malware hunting for a live control domain.",
+        "next_steps": [
+          "Find which host made these lookups and which process asked.",
+          "Block the domains at DNS and watch for any that resolve.",
+          "Identify the host making the lookups and review its recent activity.",
+          "Block the repeated domains at DNS."
+        ],
+        "rule_out": [
+          "Some CDNs, anti-virus and tracking services use random-looking names.",
+          "Misconfigured software and stale search-domain settings cause the same pattern."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:07:08 UTC",
+      "last_seen": "2026-09-11 20:07:08 UTC"
+    },
+    {
+      "entity": "hostjob3862.net",
+      "type": "DOMAIN",
+      "scope": "external",
+      "score": 40,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1568.002",
+      "detections": [
+        "NXDOMAIN_ANOMALY"
+      ],
+      "evidence": [
+        "15 NXDOMAIN responses for hostjob3862.net"
+      ],
+      "files": [],
+      "ports": [],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 54,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/domain/hostjob3862.net"
+      },
+      "family": "",
+      "ai": null,
+      "brief": {
+        "what_happened": "Domain hostjob3862.net exhibited Abnormal NXDOMAIN volume (risk 40/100) involving 1 peer host(s). Kill-chain phase(s) observed: C2 Infrastructure Resolution. Active window 2026-09-11 20:07:40 UTC to 2026-09-11 20:07:40 UTC. Key evidence: 15 NXDOMAIN responses for hostjob3862.net",
+        "impact": "Many lookups for names that do not exist can mean malware hunting for a live control domain.",
+        "next_steps": [
+          "Identify the host making the lookups and review its recent activity.",
+          "Block the repeated domains at DNS."
+        ],
+        "rule_out": [
+          "Misconfigured software and stale search-domain settings cause the same pattern."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:07:40 UTC",
+      "last_seen": "2026-09-11 20:07:40 UTC"
+    },
+    {
+      "entity": "opsbox8097.com",
+      "type": "DOMAIN",
+      "scope": "external",
+      "score": 40,
+      "severity": "MEDIUM",
+      "action": "MONITOR",
+      "mitre": "T1568.002",
+      "detections": [
+        "NXDOMAIN_ANOMALY"
+      ],
+      "evidence": [
+        "15 NXDOMAIN responses for opsbox8097.com"
+      ],
+      "files": [],
+      "ports": [],
+      "peers": [
+        "10.9.11.135"
+      ],
+      "suricata_alerts": [],
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 54,
+        "total": 92,
+        "link": "https://www.virustotal.com/gui/domain/opsbox8097.com"
+      },
+      "family": "",
+      "ai": null,
+      "brief": {
+        "what_happened": "Domain opsbox8097.com exhibited Abnormal NXDOMAIN volume (risk 40/100) involving 1 peer host(s). Kill-chain phase(s) observed: C2 Infrastructure Resolution. Active window 2026-09-11 20:07:40 UTC to 2026-09-11 20:07:40 UTC. Key evidence: 15 NXDOMAIN responses for opsbox8097.com",
+        "impact": "Many lookups for names that do not exist can mean malware hunting for a live control domain.",
+        "next_steps": [
+          "Identify the host making the lookups and review its recent activity.",
+          "Block the repeated domains at DNS."
+        ],
+        "rule_out": [
+          "Misconfigured software and stale search-domain settings cause the same pattern."
+        ]
+      },
+      "mitigation": [
+        "Added to watchlist / IOC rules"
+      ],
+      "first_seen": "2026-09-11 20:07:40 UTC",
+      "last_seen": "2026-09-11 20:07:40 UTC"
+    }
+  ],
+  "kill_chains": {
+    "10.9.11.135": {
+      "events": [
+        {
+          "ts": 1789157156.328762,
+          "ts_str": "2026-09-11 20:05:56 UTC",
+          "phase": "Anomalous Activity",
+          "detection": "ZEEK_NOTICE",
+          "title": "Zeek notice",
+          "role": "actor",
+          "counterpart": "10.9.11.2, 104.16.212.131, 104.196.13.170",
+          "evidence": "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+          "score": 88,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1789157156.328762,
+          "ts_str": "2026-09-11 20:05:56 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "actor",
+          "counterpart": "10.9.11.2, 104.16.212.131, 104.196.13.170",
+          "evidence": "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+          "score": 88,
+          "mitre": "T1071.004",
+          "files": []
+        },
+        {
+          "ts": 1789157156.328762,
+          "ts_str": "2026-09-11 20:05:56 UTC",
+          "phase": "Anomalous Activity",
+          "detection": "PROTOCOL_ANOMALY",
+          "title": "Protocol / packet anomalies",
+          "role": "actor",
+          "counterpart": "10.9.11.2, 104.16.212.131, 104.196.13.170",
+          "evidence": "Zeek notice SSL::Invalid_Server_Cert: SSL certificate validation failed with (unable to get local issuer certificate)",
+          "score": 88,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1789157196.070807,
+          "ts_str": "2026-09-11 20:06:36 UTC",
+          "phase": "C2 Infrastructure Resolution",
+          "detection": "DGA_HIGH_ENTROPY",
+          "title": "Algorithmically generated (high entropy) domain",
+          "role": "targeted_by",
+          "counterpart": "logincrypt8338.com",
+          "evidence": "Random-looking domain 'logincrypt8338.com' (entropy 3.52, 3 queries, 1 client(s))",
+          "score": 100,
+          "mitre": "T1568.002",
+          "files": []
+        },
+        {
+          "ts": 1789157196.070807,
+          "ts_str": "2026-09-11 20:06:36 UTC",
+          "phase": "Confirmed Malicious (Threat Intel)",
+          "detection": "THREAT_INTEL_MATCH",
+          "title": "Flagged by threat intelligence",
+          "role": "targeted_by",
+          "counterpart": "logincrypt8338.com",
+          "evidence": "Random-looking domain 'logincrypt8338.com' (entropy 3.52, 3 queries, 1 client(s))",
+          "score": 100,
+          "mitre": "N/A",
+          "files": []
+        },
+        {
+          "ts": 1789157196.115778,
+          "ts_str": "2026-09-11 20:06:36 UTC",
+          "phase": "Command & Control",
+          "detection": "C2_BEACONING",
+          "title": "Periodic C2-style beaconing",
+          "role": "targeted_by",
+          "counterpart": "172.67.214.168",
+          "evidence": "[internal->external] 10.9.11.135 -> 172.67.214.168:443/tcp: 13 connections every ~50.7s (stdev 9.02s, CV 0.18)",
+          "score": 60,
+          "mitre": "T1071",
+          "files": []
+        },
+        {
+          "ts": 1789157228.239043,
+          "ts_str": "2026-09-11 20:07:08 UTC",
+          "phase": "C2 Infrastructure Resolution",
+          "detection": "DGA_HIGH_ENTROPY",
+          "title": "Algorithmically generated (high entropy) domain",
+          "role": "targeted_by",
+          "counterpart": "globalcert8618.net",
+          "evidence": "Random-looking domain 'globalcert8618.net' (entropy 3.52, 16 queries, 1 client(s))",
+          "score": 59,
+          "mitre": "T1568.002",
+          "files": []
+        },
+        {
+          "ts": 1789157228.239043,
+          "ts_str": "2026-09-11 20:07:08 UTC",
+          "phase": "C2 Infrastructure Resolution",
+          "detection": "NXDOMAIN_ANOMALY",
+          "title": "Abnormal NXDOMAIN volume",
+          "role": "targeted_by",
+          "counterpart": "globalcert8618.net",
+          "evidence": "Random-looking domain 'globalcert8618.net' (entropy 3.52, 16 queries, 1 client(s))",
+          "score": 59,
+          "mitre": "T1568.002",
+          "files": []
+        },
+        {
+          "ts": 1789157260.403942,
+          "ts_str": "2026-09-11 20:07:40 UTC",
+          "phase": "C2 Infrastructure Resolution",
+          "detection": "NXDOMAIN_ANOMALY",
+          "title": "Abnormal NXDOMAIN volume",
+          "role": "targeted_by",
+          "counterpart": "opsbox8097.com",
+          "evidence": "15 NXDOMAIN responses for opsbox8097.com",
+          "score": 40,
+          "mitre": "T1568.002",
+          "files": []
+        },
+        {
+          "ts": 1789157260.769894,
+          "ts_str": "2026-09-11 20:07:40 UTC",
+          "phase": "C2 Infrastructure Resolution",
+          "detection": "NXDOMAIN_ANOMALY",
+          "title": "Abnormal NXDOMAIN volume",
+          "role": "targeted_by",
+          "counterpart": "hostjob3862.net",
+          "evidence": "15 NXDOMAIN responses for hostjob3862.net",
+          "score": 40,
+          "mitre": "T1568.002",
+          "files": []
+        },
+        {
+          "ts": 1789157396.609854,
+          "ts_str": "2026-09-11 20:09:56 UTC",
+          "phase": "Exfiltration",
+          "detection": "DATA_EXFILTRATION",
+          "title": "High-volume outbound data transfer",
+          "role": "targeted_by",
+          "counterpart": "86.106.87.134",
+          "evidence": "[internal->external] 4.40 MB sent by 10.9.11.135 to 86.106.87.134:80/tcp (received only 6.08 KB)",
+          "score": 69,
+          "mitre": "T1041",
+          "files": []
+        },
+        {
+          "ts": 1789157396.609854,
+          "ts_str": "2026-09-11 20:09:56 UTC",
+          "phase": "IDS-Flagged Activity",
+          "detection": "SURICATA_IDS_ALERT",
+          "title": "Suricata IDS alert",
+          "role": "targeted_by",
+          "counterpart": "86.106.87.134",
+          "evidence": "[internal->external] 4.40 MB sent by 10.9.11.135 to 86.106.87.134:80/tcp (received only 6.08 KB)",
+          "score": 69,
+          "mitre": "T1046",
+          "files": []
+        },
+        {
+          "ts": 1789157532.471267,
+          "ts_str": "2026-09-11 20:12:12 UTC",
+          "phase": "Command & Control",
+          "detection": "C2_BEACONING",
+          "title": "Periodic C2-style beaconing",
+          "role": "targeted_by",
+          "counterpart": "104.21.43.143",
+          "evidence": "[internal->external] 10.9.11.135 -> 104.21.43.143:443/tcp: 7 connections every ~48.0s (stdev 0.03s, CV 0.00)",
+          "score": 60,
+          "mitre": "T1071",
+          "files": []
+        }
+      ],
+      "phase_chain": "C2 Infrastructure Resolution -> Command & Control -> Exfiltration -> Anomalous Activity -> IDS-Flagged Activity -> Confirmed Malicious (Threat Intel)",
+      "max_score": 100,
+      "event_count": 13,
+      "artifacts": [],
+      "story": "Between 2026-09-11 20:05:56 UTC and 2026-09-11 20:12:12 UTC, host 10.9.11.135 was involved in 13 correlated event(s) across 6 phase(s): C2 Infrastructure Resolution -> Command & Control -> Exfiltration -> Anomalous Activity -> IDS-Flagged Activity -> Confirmed Malicious (Threat Intel). At 2026-09-11 20:05:56 UTC (Anomalous Activity): The host was linked to zeek notice involving 10.9.11.2, 104.16.212.131, 104.196.13.170. At 2026-09-11 20:05:56 UTC (IDS-Flagged Activity): The host was linked to suricata ids alert involving 10.9.11.2, 104.16.212.131, 104.196.13.170. At 2026-09-11 20:05:56 UTC (Anomalous Activity): The host was linked to protocol / packet anomalies involving 10.9.11.2, 104.16.212.131, 104.196.13.170. At 2026-09-11 20:06:36 UTC (C2 Infrastructure Resolution): logincrypt8338.com was linked to algorithmically generated (high entropy) domain involving logincrypt8338.com. At 2026-09-11 20:06:36 UTC (Confirmed Malicious (Threat Intel)): logincrypt8338.com was linked to flagged by threat intelligence involving logincrypt8338.com. At 2026-09-11 20:06:36 UTC (Command & Control): 172.67.214.168 was linked to periodic c2-style beaconing involving 172.67.214.168. At 2026-09-11 20:07:08 UTC (C2 Infrastructure Resolution): globalcert8618.net was linked to algorithmically generated (high entropy) domain involving globalcert8618.net. At 2026-09-11 20:07:08 UTC (C2 Infrastructure Resolution): globalcert8618.net was linked to abnormal nxdomain volume involving globalcert8618.net.",
+      "containment": [
+        "Isolate 10.9.11.135 from the network and preserve its memory and disk for forensics.",
+        "Block or sinkhole these external indicators: 104.16.212.131, 104.196.13.170, 104.21.43.143, 172.67.214.168, 86.106.87.134.",
+        "Review other internal hosts that talked to the same external indicators."
+      ],
+      "ai": {
+        "story": "On September 11, 2026, at 20:05:56 UTC, the host 10.9.11.135 exhibited anomalous SSL certificate validation failures, which were flagged by IDS and further investigated. The following events revealed the presence of two suspicious domains, logincrypt8338.com and globalcert8618.net, generated with high entropy. The host initiated C2-style beaconing to the IP 172.67.214.168, sending 13 connections every ~50.7 seconds. Additionally, the host exhibited abnormal NXDOMAIN volume with opsbox8097.com and hostjob3862.net. The most likely initial cause is the presence of malware or a compromised system.",
+        "root_cause": "The presence of malware or a compromised system caused the observed behavior.",
+        "verified": true,
+        "model": "qwen2.5:3b"
+      }
+    }
+  }
+}

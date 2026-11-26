@@ -1,0 +1,3 @@
+alert ip any any <> 93.152.209.36 any (msg:"SOAR IOC IP 93.152.209.36 [KNOWN_MALWARE_SIGNATURE,RAW_IP_HTTP,SURICATA_IDS_ALERT]"; classtype:trojan-activity; priority:1; sid:9300001; rev:1;)
+alert ip any any <> 94.26.0.162 any (msg:"SOAR IOC IP 94.26.0.162 [FEED_MATCH,RAW_IP_HTTP,SCRIPTING_CLIENT]"; classtype:trojan-activity; priority:1; sid:9300002; rev:1;)
+alert ip any any <> 184.29.91.124 any (msg:"SOAR IOC IP 184.29.91.124 [C2_BEACONING]"; classtype:trojan-activity; priority:1; sid:9300003; rev:1;)
